@@ -51,18 +51,18 @@ function getDataFromUrl(url, timeoutInMilliseconds) {
           reject(error);
         });
     }),
-    timeoutInMilliseconds
+    timeoutInMilliseconds,
   );
 }
 
 async function getGeoAndApiResponse() {
   const geoDataCall = getDataFromUrl(
     "https://geolocation.outreach.com/city",
-    1000
+    1000,
   );
   const adSchedulerDataCall = getDataFromUrl(
     "https://portal.outreachmediagroup.com/api/adscheduler/3",
-    1000
+    1000,
   );
 
   try {
@@ -104,7 +104,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_Inline_Mobile1",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_inline_mobile1"
+        : "/5500201/FEM_Mobile_Inline_Mobile1",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -132,7 +134,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_Inline_Mobile2",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_inline_mobile2"
+        : "/5500201/FEM_Mobile_Inline_Mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -156,7 +160,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_Inline_Mobile3",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_inline_mobile3"
+        : "/5500201/FEM_Mobile_Inline_Mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -180,7 +186,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_Inline_Mobile4",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_inline_mobile4"
+        : "/5500201/FEM_Mobile_Inline_Mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -204,7 +212,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_BTF_Mobile",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_btf_mobile"
+        : "/5500201/FEM_Mobile_BTF_Mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -229,7 +239,9 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FEM_Mobile_320x100",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/mobile_320x100"
+        : "/5500201/FEM_Mobile_320x100",
       sizes: [
         [1, 1],
         [320, 100],
@@ -241,7 +253,9 @@ let adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/fem_desktop_billboard_970x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/desktop_billboard_970x250"
+        : "/5500201/fem_desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -268,7 +282,9 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/FEM_Desktop_Right_Rail",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/desktop_right_rail"
+        : "/5500201/FEM_Desktop_Right_Rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -300,8 +316,10 @@ let adSpots = {
   //     min: 768,
   //     max: 9999,
   //     gam: {
-  //         unit: '/5500201/FEM_Desktop_BTF_Left_300x250',
-  //         sizes: [300, 250],
+  //         unit: shouldUseNewGam()
+  //           ? "/23304547696/FEM/desktop_btf_left_300x250"
+  //           : "/5500201/FEM_Desktop_BTF_Left_300x250",
+  //         sizes: [[300, 250]],
   //         code: 'btf-left-300x250'
   //     },
   //     a9: {
@@ -334,8 +352,10 @@ let adSpots = {
   //     min: 768,
   //     max: 9999,
   //     gam: {
-  //         unit: '/5500201/FEM_Desktop_BTF_Right_300x250',
-  //         sizes: [300, 250],
+  //         unit: shouldUseNewGam()
+  //           ? "/23304547696/FEM/desktop_btf_right_300x250"
+  //           : "/5500201/FEM_Desktop_BTF_Right_300x250",
+  //         sizes: [[300, 250]],
   //         code: 'btf-right-300x250'
   //     },
   //     a9: {
@@ -390,7 +410,9 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/FEM_Interstitial_550x350",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/interstitial_550x350"
+        : "/5500201/FEM_Interstitial_550x350",
       sizes: [[1, 1]],
       code: "interstitial",
     },
@@ -400,20 +422,24 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/FEM_Desktop_Native",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FEM/desktop_native"
+        : "/5500201/FEM_Desktop_Native",
       sizes: [[580, 210]],
       code: "desktop-native",
     },
   },
-  wallpaper_towers: {
-    min: 970,
-    max: 9999,
-    gam: {
-      unit: "/5500201/FEM_Desktop_Wallpaper_Towers",
-      sizes: [[1, 1]],
-      code: "wallpaper-towers",
-    },
-  },
+  // wallpaper_towers: {
+  //   min: 970,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/FEM/desktop_wallpaper_towers"
+  //       : "/5500201/FEM_Desktop_Wallpaper_Towers",
+  //     sizes: [[1, 1]],
+  //     code: "wallpaper-towers",
+  //   },
+  // },
 };
 //#endregion
 
@@ -447,7 +473,7 @@ let adSpots = {
   window,
   document,
   "script",
-  "//c.amazon-adsystem.com/aax2/apstag.js"
+  "//c.amazon-adsystem.com/aax2/apstag.js",
 );
 
 function ix(site) {
@@ -552,13 +578,13 @@ eventer(
     if (eventName == "adContentAvailable") {
       // replace content
       document.querySelector(
-        '[data-container-ad-unit-id="' + data.adUnit + '"]'
+        '[data-container-ad-unit-id="' + data.adUnit + '"]',
       ).innerHTML = data.content;
       document.getElementById("desktop-interstitial").remove(); // Remove initial iframe
     }
     //run function//
   },
-  false
+  false,
 );
 //#endregion
 
@@ -639,7 +665,7 @@ function executeBidding(adSpots) {
             requestManager.aps = true;
             biddersBack();
           });
-        }
+        },
       );
     } else {
       biddersBack();
@@ -721,4 +747,10 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
+}
+
+function shouldUseNewGam() {
+  const newGamDate = new Date("2026-09-01T00:00:00Z");
+  const currentDate = new Date();
+  return currentDate >= newGamDate;
 }

@@ -47,18 +47,18 @@ function getDataFromUrl(url, timeoutInMilliseconds) {
           reject(error);
         });
     }),
-    timeoutInMilliseconds
+    timeoutInMilliseconds,
   );
 }
 
 async function getGeoAndApiResponse() {
   const geoDataCall = getDataFromUrl(
     "https://geolocation.outreach.com/city",
-    1000
+    1000,
   );
   const adSchedulerDataCall = getDataFromUrl(
     "https://portal.outreachmediagroup.com/api/adscheduler/2",
-    1000
+    1000,
   );
 
   try {
@@ -100,7 +100,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FI_Mobile_Inline_Mobile",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_inline_mobile"
+        : "/5500201/FI_Mobile_Inline_Mobile",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -128,7 +130,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FI_Mobile_Inline_Mobile2",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_inline_mobile2"
+        : "/5500201/FI_Mobile_Inline_Mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -152,7 +156,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FI_Mobile_Inline_Mobile3",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_inline_mobile3"
+        : "/5500201/FI_Mobile_Inline_Mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -176,7 +182,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FI_Mobile_Inline_Mobile4",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_inline_mobile4"
+        : "/5500201/FI_Mobile_Inline_Mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -200,7 +208,9 @@ var adSpots = {
     min: 0,
     max: 934,
     gam: {
-      unit: "/5500201/FI_Mobile_BTF_Mobile",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_btf_mobile"
+        : "/5500201/FI_Mobile_BTF_Mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -225,7 +235,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/FI_Mobile_320x100",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/mobile_320x100"
+        : "/5500201/FI_Mobile_320x100",
       sizes: [
         [1, 1],
         [320, 100],
@@ -237,7 +249,9 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/fi_desktop_billboard_970x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_billboard_970x250"
+        : "/5500201/fi_desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -264,7 +278,9 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_Showcase_300x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_showcase_300x250"
+        : "/5500201/FI_Desktop_Showcase_300x250",
       sizes: [[300, 250]],
       code: "desktop-showcase",
     },
@@ -283,7 +299,9 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_Right_Rail",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_right_rail"
+        : "/5500201/FI_Desktop_Right_Rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -315,7 +333,9 @@ var adSpots = {
     min: 935,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_BTF_Left_300x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_btf_left_300x250"
+        : "/5500201/FI_Desktop_BTF_Left_300x250",
       sizes: [[300, 250]],
       code: "btf-left-300x250",
     },
@@ -339,8 +359,10 @@ var adSpots = {
     min: 935,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_BTF_Right_300x250",
-      sizes: [300, 250],
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_btf_right_300x250"
+        : "/5500201/FI_Desktop_BTF_Right_300x250",
+      sizes: [[300, 250]],
       code: "btf-right-300x250",
     },
     a9: true,
@@ -348,7 +370,7 @@ var adSpots = {
       code: "btf-right-300x250",
       mediaTypes: {
         banner: {
-          sizes: [300, 250],
+          sizes: [[300, 250]],
         },
       },
       bids: [
@@ -359,33 +381,37 @@ var adSpots = {
       ],
     },
   },
-  desktop_outstream: {
-    min: 960,
-    max: 9999,
-    gam: {
-      unit: "/5500201/FI_Desktop_Outstream",
-      sizes: [1, 1],
-      code: "desktop-outstream",
-    },
-    prebid: {
-      code: "desktop-outstream",
-      mediaTypes: {
-        video: {
-          context: "outstream",
-          playerSize: [[640, 480]],
-        },
-      },
-      bids: [],
-    },
-  },
+  // desktop_outstream: {
+  //   min: 960,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/FI/desktop_outstream"
+  //       : "/5500201/FI_Desktop_Outstream",
+  //     sizes: [1, 1],
+  //     code: "desktop-outstream",
+  //   },
+  //   prebid: {
+  //     code: "desktop-outstream",
+  //     mediaTypes: {
+  //       video: {
+  //         context: "outstream",
+  //         playerSize: [[640, 480]],
+  //       },
+  //     },
+  //     bids: [],
+  //   },
+  // },
   interstitial: {
     init: false,
     refreshable: false,
     min: 960,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Interstitial_550x350",
-      sizes: [1, 1],
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/interstitial_550x350"
+        : "/5500201/FI_Interstitial_550x350",
+      sizes: [[1, 1]],
       code: "interstitial",
     },
   },
@@ -394,7 +420,9 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_Left_Sidebar",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_left_sidebar"
+        : "/5500201/FI_Desktop_Left_Sidebar",
       sizes: [
         [1, 1],
         [300, 600],
@@ -409,30 +437,36 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_Below_Article",
-      sizes: [1, 1],
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_below_article"
+        : "/5500201/FI_Desktop_Below_Article",
+      sizes: [[1, 1]],
       code: "desktop-below-article",
     },
   },
   desktop_native: {
     refreshable: false,
-    min: 9670,
+    min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/FI_Desktop_Native",
+      unit: shouldUseNewGam()
+        ? "/23304547696/FI/desktop_native"
+        : "/5500201/FI_Desktop_Native",
       sizes: [580, 210],
       code: "desktop-native",
     },
   },
-  wallpaper_towers: {
-    min: 970,
-    max: 9999,
-    gam: {
-      unit: "/5500201/fi_desktop_wallpaper_towers",
-      sizes: [1, 1],
-      code: "wallpaper-towers",
-    },
-  },
+  // wallpaper_towers: {
+  //   min: 970,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/FI/desktop_wallpaper_towers"
+  //       : "/5500201/fi_desktop_wallpaper_towers",
+  //     sizes: [1, 1],
+  //     code: "wallpaper-towers",
+  //   },
+  // },
 };
 //#endregion
 
@@ -466,7 +500,7 @@ var adSpots = {
   window,
   document,
   "script",
-  "//c.amazon-adsystem.com/aax2/apstag.js"
+  "//c.amazon-adsystem.com/aax2/apstag.js",
 );
 
 function ix(site) {
@@ -571,13 +605,13 @@ eventer(
     if (eventName == "adContentAvailable") {
       // replace content
       document.querySelector(
-        '[data-container-ad-unit-id="' + data.adUnit + '"]'
+        '[data-container-ad-unit-id="' + data.adUnit + '"]',
       ).innerHTML = data.content;
       document.getElementById("desktop-interstitial").remove(); // Remove initial iframe
     }
     //run function//
   },
-  false
+  false,
 );
 //#endregion
 
@@ -658,7 +692,7 @@ function executeBidding(adSpots) {
             requestManager.aps = true;
             biddersBack();
           });
-        }
+        },
       );
     } else {
       biddersBack();
@@ -740,4 +774,10 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
+}
+
+function shouldUseNewGam() {
+  const newGamDate = new Date("2026-09-01T00:00:00Z").getTime();
+  const currentDate = new Date().getTime();
+  return currentDate >= newGamDate;
 }

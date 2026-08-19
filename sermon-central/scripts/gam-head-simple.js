@@ -2,7 +2,6 @@
 var currentURL = window.location.href;
 var urlPath = window.location.pathname;
 var author = "";
-window.googletag = window.googletag || { cmd: [] };
 
 if ("complete" === document.readyState || "loaded" === document.readyState) {
   if (window.location.href.indexOf("sermons") > -1) {
@@ -25,7 +24,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_inline_mobile1",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_inline_mobile1"
+        : "/5500201/sc_mobile_inline_mobile1",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -34,7 +35,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_inline_mobile2",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_inline_mobile2"
+        : "/5500201/sc_mobile_inline_mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -43,7 +46,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_inline_mobile3",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_inline_mobile3"
+        : "/5500201/sc_mobile_inline_mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -52,7 +57,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_inline_mobile4",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_inline_mobile4"
+        : "/5500201/sc_mobile_inline_mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -61,7 +68,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_btf_mobile",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_btf_mobile"
+        : "/5500201/sc_mobile_btf_mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -78,7 +87,9 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: "/5500201/sc_mobile_adhesion_320x100",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/mobile_adhesion_320x100"
+        : "/5500201/sc_mobile_adhesion_320x100",
       sizes: [[1, 1]],
       code: "banner-bottom",
     },
@@ -87,7 +98,9 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: "/5500201/sc_desktop_billboard_970x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/desktop_billboard_970x250"
+        : "/5500201/sc_desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -96,20 +109,24 @@ var adSpots = {
       code: "desktop-billboard",
     },
   },
-  leaderboard: {
-    min: 728,
-    max: 9999,
-    gam: {
-      unit: "/5500201/sc_desktop_728x90",
-      sizes: [[728, 90]],
-      code: "desktop-728x90",
-    },
-  },
+  // leaderboard: {
+  //   min: 728,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/sc/desktop_728x90"
+  //       : "/5500201/sc_desktop_728x90",
+  //     sizes: [[728, 90]],
+  //     code: "desktop-728x90",
+  //   },
+  // },
   rightRail: {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/sc_desktop_right_rail",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/desktop_right_rail"
+        : "/5500201/sc_desktop_right_rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -122,7 +139,9 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/sc_desktop_showcase_300x250",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/desktop_showcase_300x250"
+        : "/5500201/sc_desktop_showcase_300x250",
       code: "desktop-showcase",
       sizes: [[300, 250]],
     },
@@ -131,7 +150,9 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/sc_desktop_right_rail_sticky",
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/desktop_right_rail_sticky"
+        : "/5500201/sc_desktop_right_rail_sticky",
       code: "right-rail-sticky",
       sizes: [
         [300, 600],
@@ -146,29 +167,35 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: "/5500201/sc_interstitial",
-      sizes: [1, 1],
+      unit: shouldUseNewGam()
+        ? "/23304547696/sc/interstitial"
+        : "/5500201/sc_interstitial",
+      sizes: [[1, 1]],
       code: "interstitial",
     },
   },
-  wallpaper_tower_left: {
-    min: 1200,
-    max: 9999,
-    gam: {
-      unit: "/5500201/sc_desktop_wallpaper_200x1200_l",
-      sizes: [200, 1200],
-      code: "wallpaper-left",
-    },
-  },
-  wallpaper_tower_right: {
-    min: 1200,
-    max: 9999,
-    gam: {
-      unit: "/5500201/sc_desktop_wallpaper_200x1200_r",
-      sizes: [200, 1200],
-      code: "wallpaper-right",
-    },
-  },
+  // wallpaper_tower_left: {
+  //   min: 1200,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/sc/desktop_wallpaper_200x1200_l"
+  //       : "/5500201/sc_desktop_wallpaper_200x1200_l",
+  //     sizes: [[200, 1200]],
+  //     code: "wallpaper-left",
+  //   },
+  // },
+  // wallpaper_tower_right: {
+  //   min: 1200,
+  //   max: 9999,
+  //   gam: {
+  //     unit: shouldUseNewGam()
+  //       ? "/23304547696/sc/desktop_wallpaper_200x1200_r"
+  //       : "/5500201/sc_desktop_wallpaper_200x1200_r",
+  //     sizes: [[200, 1200]],
+  //     code: "wallpaper-right",
+  //   },
+  // },
 };
 
 //#region Set Ad Queue
@@ -222,15 +249,15 @@ eventer(
         "mobile-adhesion" == i.adUnit)
     ) {
       document.querySelector(
-        '[data-container-ad-unit-id="' + i.adUnit + '"]'
+        '[data-container-ad-unit-id="' + i.adUnit + '"]',
       ).innerHTML = i.content;
 
       document.querySelector(
-        '[data-container-ad-unit-id="' + i.adUnit + '"]'
+        '[data-container-ad-unit-id="' + i.adUnit + '"]',
       ).style.display = "block";
     }
   },
-  !1
+  !1,
 );
 //#endregion
 
@@ -286,7 +313,7 @@ function adRefresh(adSpot) {
   }, 6e4); // 60 seconds
 }
 
-let interstitialFired = false;
+var interstitialFired = false;
 function canFireInterstitial() {
   return (
     document.readyState === "complete" &&
@@ -338,6 +365,10 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
+}
+
+function shouldUseNewGam() {
+  return new Date().getTime() >= new Date("2026-09-01").getTime();
 }
 
 window.addEventListener("load", loadInAds);
