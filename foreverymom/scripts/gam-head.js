@@ -16,7 +16,7 @@ var adSchedulerData = {
 };
 // Default if APIs fail
 var prebidConfig = {
-  price_floor: 4.0,
+  price_floor: 0.0,
   shouldFire: true,
 };
 
@@ -85,17 +85,17 @@ async function getGeoAndApiResponse() {
   }
 }
 
-getGeoAndApiResponse().then(() => {
-  pbjs.que.push(function () {
-    pbjs.setConfig({
-      priceGranularity: "dense",
-      floors: {
-        default: parseFloat(prebidConfig.price_floor),
-      },
-    });
+// getGeoAndApiResponse().then(() => {
+pbjs.que.push(function () {
+  pbjs.setConfig({
+    priceGranularity: "dense",
+    // floors: {
+    //   default: parseFloat(prebidConfig.price_floor),
+    // },
   });
-  startAdsOnLoad();
 });
+startAdsOnLoad();
+//});
 //#endregion
 
 //#region AdSpots

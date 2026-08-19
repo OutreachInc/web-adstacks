@@ -81,17 +81,17 @@ async function getGeoAndApiResponse() {
   }
 }
 
-getGeoAndApiResponse().then(() => {
-  pbjs.que.push(function () {
-    pbjs.setConfig({
-      priceGranularity: "dense",
-      floors: {
-        default: parseFloat(prebidConfig.price_floor),
-      },
-    });
+// getGeoAndApiResponse().then(() => {
+pbjs.que.push(function () {
+  pbjs.setConfig({
+    priceGranularity: "dense",
+    // floors: {
+    //   default: parseFloat(prebidConfig.price_floor),
+    // },
   });
-  startAdsOnLoad();
 });
+startAdsOnLoad();
+// });
 //#endregion
 
 //#region AdSpots
