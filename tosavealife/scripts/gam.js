@@ -2,9 +2,7 @@ googletag.cmd.push(function () {
   if (window.innerWidth <= 768) {
     mobileSticky = googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_320x100"
-          : "/5500201/TSAL_Mobile_320x100",
+        "/23304547696/TSAL/mobile_320x100",
         [
           [320, 100],
           [1, 1],
@@ -14,45 +12,35 @@ googletag.cmd.push(function () {
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_inline_mobile1"
-          : "/5500201/TSAL_Mobile_Inline_Mobile1",
+        "/23304547696/TSAL/mobile_inline_mobile1",
         [300, 250],
         "inline-mobile1",
       )
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_inline_mobile2"
-          : "/5500201/TSAL_Mobile_Inline_Mobile2",
+        "/23304547696/TSAL/mobile_inline_mobile2",
         [300, 250],
         "inline-mobile2",
       )
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_inline_mobile3"
-          : "/5500201/TSAL_Mobile_Inline_Mobile3",
+        "/23304547696/TSAL/mobile_inline_mobile3",
         [300, 250],
         "inline-mobile3",
       )
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_inline_mobile4"
-          : "/5500201/TSAL_Mobile_Inline_Mobile4",
+        "/23304547696/TSAL/mobile_inline_mobile4",
         [300, 250],
         "inline-mobile4",
       )
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/mobile_btf_mobile"
-          : "/5500201/TSAL_Mobile_BTF_Mobile",
+        "/23304547696/TSAL/mobile_btf_mobile",
         [300, 250],
         "btf-mobile",
       )
@@ -60,9 +48,7 @@ googletag.cmd.push(function () {
   } else {
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/desktop_right_rail"
-          : "/5500201/TSAL_Desktop_Right_Rail",
+        "/23304547696/TSAL/desktop_right_rail",
         [
           [300, 600],
           [300, 250],
@@ -73,18 +59,14 @@ googletag.cmd.push(function () {
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/desktop_btf_left_300x250"
-          : "/5500201/TSAL_Desktop_BTF_Left_300x250",
+        "/23304547696/TSAL/desktop_btf_left_300x250",
         [300, 250],
         "btf-left",
       )
       .addService(googletag.pubads());
     googletag
       .defineSlot(
-        shouldUseNewGam()
-          ? "/23304547696/TSAL/desktop_btf_right_300x250"
-          : "/5500201/TSAL_Desktop_BTF_Right_300x250",
+        "/23304547696/TSAL/desktop_btf_right_300x250",
         [300, 250],
         "btf-right",
       )
@@ -132,9 +114,3 @@ eventer(
   },
   false,
 );
-
-function shouldUseNewGam() {
-  var currentDate = new Date().getTime();
-  var cutoffDate = new Date("2026-09-01").getTime();
-  return currentDate >= cutoffDate;
-}

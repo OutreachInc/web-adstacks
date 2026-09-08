@@ -4,5 +4,7 @@
     "/faithit/dist/gam-head.min.js": "/faithit/dist/gam-head.min.js",
     "/churchleaders/dist/gam-head.min.js": "/churchleaders/dist/gam-head.min.js",
     "/churchleaders/dist/gam-head-simple.min.js": "/churchleaders/dist/gam-head-simple.min.js",
-    "/foreverymom/dist/gam-head.min.js": "/foreverymom/dist/gam-head.min.js"
+    "/foreverymom/dist/gam-head.min.js": "/foreverymom/dist/gam-head.min.js",
+    "/tosavealife/dist/gam.min.js": "/tosavealife/dist/gam.min.js",
+    "/churchplants/dist/gam.min.js": "/churchplants/dist/gam.min.js"
 }
