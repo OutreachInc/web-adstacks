@@ -104,9 +104,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_inline_mobile1"
-        : "/5500201/FEM_Mobile_Inline_Mobile1",
+      unit: "/23304547696/FEM/mobile_inline_mobile1",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -134,9 +132,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_inline_mobile2"
-        : "/5500201/FEM_Mobile_Inline_Mobile2",
+      unit: "/23304547696/FEM/mobile_inline_mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -160,9 +156,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_inline_mobile3"
-        : "/5500201/FEM_Mobile_Inline_Mobile3",
+      unit: "/23304547696/FEM/mobile_inline_mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -186,9 +180,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_inline_mobile4"
-        : "/5500201/FEM_Mobile_Inline_Mobile4",
+      unit: "/23304547696/FEM/mobile_inline_mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -212,9 +204,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_btf_mobile"
-        : "/5500201/FEM_Mobile_BTF_Mobile",
+      unit: "/23304547696/FEM/mobile_btf_mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -239,9 +229,7 @@ let adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/mobile_320x100"
-        : "/5500201/FEM_Mobile_320x100",
+      unit: "/23304547696/FEM/mobile_320x100",
       sizes: [
         [1, 1],
         [320, 100],
@@ -253,9 +241,7 @@ let adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/desktop_billboard_970x250"
-        : "/5500201/fem_desktop_billboard_970x250",
+      unit: "/23304547696/FEM/desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -282,9 +268,7 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/desktop_right_rail"
-        : "/5500201/FEM_Desktop_Right_Rail",
+      unit: "/23304547696/FEM/desktop_right_rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -316,9 +300,7 @@ let adSpots = {
   //     min: 768,
   //     max: 9999,
   //     gam: {
-  //         unit: shouldUseNewGam()
-  //           ? "/23304547696/FEM/desktop_btf_left_300x250"
-  //           : "/5500201/FEM_Desktop_BTF_Left_300x250",
+  //         unit: "/23304547696/FEM/desktop_btf_left_300x250",
   //         sizes: [[300, 250]],
   //         code: 'btf-left-300x250'
   //     },
@@ -352,9 +334,7 @@ let adSpots = {
   //     min: 768,
   //     max: 9999,
   //     gam: {
-  //         unit: shouldUseNewGam()
-  //           ? "/23304547696/FEM/desktop_btf_right_300x250"
-  //           : "/5500201/FEM_Desktop_BTF_Right_300x250",
+  //         unit: "/23304547696/FEM/desktop_btf_right_300x250",
   //         sizes: [[300, 250]],
   //         code: 'btf-right-300x250'
   //     },
@@ -389,7 +369,7 @@ let adSpots = {
   //     min: 768,
   //     max: 9999,
   //     gam: {
-  //         unit: '/5500201/FEM_Desktop_Outstream',
+  //         unit: '/23304547696/FEM/desktop_outstream',
   //         sizes: [1, 1],
   //         code: 'desktop-outstream'
   //     },
@@ -410,10 +390,11 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/interstitial_550x350"
-        : "/5500201/FEM_Interstitial_550x350",
-      sizes: [[1, 1]],
+      unit: "/23304547696/FEM/interstitial_550x350",
+      sizes: [
+        [1, 1],
+        [550, 350],
+      ],
       code: "interstitial",
     },
   },
@@ -422,9 +403,7 @@ let adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FEM/desktop_native"
-        : "/5500201/FEM_Desktop_Native",
+      unit: "/23304547696/FEM/desktop_native",
       sizes: [[580, 210]],
       code: "desktop-native",
     },
@@ -433,9 +412,7 @@ let adSpots = {
   //   min: 970,
   //   max: 9999,
   //   gam: {
-  //     unit: shouldUseNewGam()
-  //       ? "/23304547696/FEM/desktop_wallpaper_towers"
-  //       : "/5500201/FEM_Desktop_Wallpaper_Towers",
+  //     unit: "/23304547696/FEM/desktop_wallpaper_towers",
   //     sizes: [[1, 1]],
   //     code: "wallpaper-towers",
   //   },
@@ -747,10 +724,4 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
-}
-
-function shouldUseNewGam() {
-  const newGamDate = new Date("2026-09-01T00:00:00Z");
-  const currentDate = new Date();
-  return currentDate >= newGamDate;
 }

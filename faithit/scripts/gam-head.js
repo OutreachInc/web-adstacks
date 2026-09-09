@@ -100,9 +100,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_inline_mobile"
-        : "/5500201/FI_Mobile_Inline_Mobile",
+      unit: "/23304547696/FI/mobile_inline_mobile",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -130,9 +128,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_inline_mobile2"
-        : "/5500201/FI_Mobile_Inline_Mobile2",
+      unit: "/23304547696/FI/mobile_inline_mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -156,9 +152,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_inline_mobile3"
-        : "/5500201/FI_Mobile_Inline_Mobile3",
+      unit: "/23304547696/FI/mobile_inline_mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -182,9 +176,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_inline_mobile4"
-        : "/5500201/FI_Mobile_Inline_Mobile4",
+      unit: "/23304547696/FI/mobile_inline_mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -208,9 +200,7 @@ var adSpots = {
     min: 0,
     max: 934,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_btf_mobile"
-        : "/5500201/FI_Mobile_BTF_Mobile",
+      unit: "/23304547696/FI/mobile_btf_mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -235,9 +225,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/mobile_320x100"
-        : "/5500201/FI_Mobile_320x100",
+      unit: "/23304547696/FI/mobile_320x100",
       sizes: [
         [1, 1],
         [320, 100],
@@ -249,9 +237,7 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_billboard_970x250"
-        : "/5500201/fi_desktop_billboard_970x250",
+      unit: "/23304547696/FI/desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -278,9 +264,7 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_showcase_300x250"
-        : "/5500201/FI_Desktop_Showcase_300x250",
+      unit: "/23304547696/FI/desktop_showcase_300x250",
       sizes: [[300, 250]],
       code: "desktop-showcase",
     },
@@ -299,9 +283,7 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_right_rail"
-        : "/5500201/FI_Desktop_Right_Rail",
+      unit: "/23304547696/FI/desktop_right_rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -333,9 +315,7 @@ var adSpots = {
     min: 935,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_btf_left_300x250"
-        : "/5500201/FI_Desktop_BTF_Left_300x250",
+      unit: "/23304547696/FI/desktop_btf_left_300x250",
       sizes: [[300, 250]],
       code: "btf-left-300x250",
     },
@@ -359,9 +339,7 @@ var adSpots = {
     min: 935,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_btf_right_300x250"
-        : "/5500201/FI_Desktop_BTF_Right_300x250",
+      unit: "/23304547696/FI/desktop_btf_right_300x250",
       sizes: [[300, 250]],
       code: "btf-right-300x250",
     },
@@ -385,9 +363,7 @@ var adSpots = {
   //   min: 960,
   //   max: 9999,
   //   gam: {
-  //     unit: shouldUseNewGam()
-  //       ? "/23304547696/FI/desktop_outstream"
-  //       : "/5500201/FI_Desktop_Outstream",
+  //     unit: "/23304547696/FI/desktop_outstream",
   //     sizes: [1, 1],
   //     code: "desktop-outstream",
   //   },
@@ -408,10 +384,11 @@ var adSpots = {
     min: 960,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/interstitial_550x350"
-        : "/5500201/FI_Interstitial_550x350",
-      sizes: [[1, 1]],
+      unit: "/23304547696/FI/interstitial_550x350",
+      sizes: [
+        [1, 1],
+        [550, 350],
+      ],
       code: "interstitial",
     },
   },
@@ -420,9 +397,7 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_left_sidebar"
-        : "/5500201/FI_Desktop_Left_Sidebar",
+      unit: "/23304547696/FI/desktop_left_sidebar",
       sizes: [
         [1, 1],
         [300, 600],
@@ -437,9 +412,7 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_below_article"
-        : "/5500201/FI_Desktop_Below_Article",
+      unit: "/23304547696/FI/desktop_below_article",
       sizes: [[1, 1]],
       code: "desktop-below-article",
     },
@@ -449,9 +422,7 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/FI/desktop_native"
-        : "/5500201/FI_Desktop_Native",
+      unit: "/23304547696/FI/desktop_native",
       sizes: [580, 210],
       code: "desktop-native",
     },
@@ -460,9 +431,7 @@ var adSpots = {
   //   min: 970,
   //   max: 9999,
   //   gam: {
-  //     unit: shouldUseNewGam()
-  //       ? "/23304547696/FI/desktop_wallpaper_towers"
-  //       : "/5500201/fi_desktop_wallpaper_towers",
+  //     unit: "/23304547696/FI/desktop_wallpaper_towers",
   //     sizes: [1, 1],
   //     code: "wallpaper-towers",
   //   },
@@ -774,10 +743,4 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
-}
-
-function shouldUseNewGam() {
-  const newGamDate = new Date("2026-09-01T00:00:00Z").getTime();
-  const currentDate = new Date().getTime();
-  return currentDate >= newGamDate;
 }

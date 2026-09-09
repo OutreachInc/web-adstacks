@@ -24,9 +24,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_inline_mobile1"
-        : "/5500201/sc_mobile_inline_mobile1",
+      unit: "/23304547696/sc/mobile_inline_mobile1",
       sizes: [[300, 250]],
       code: "inline-mobile1",
     },
@@ -35,9 +33,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_inline_mobile2"
-        : "/5500201/sc_mobile_inline_mobile2",
+      unit: "/23304547696/sc/mobile_inline_mobile2",
       sizes: [[300, 250]],
       code: "inline-mobile2",
     },
@@ -46,9 +42,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_inline_mobile3"
-        : "/5500201/sc_mobile_inline_mobile3",
+      unit: "/23304547696/sc/mobile_inline_mobile3",
       sizes: [[300, 250]],
       code: "inline-mobile3",
     },
@@ -57,9 +51,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_inline_mobile4"
-        : "/5500201/sc_mobile_inline_mobile4",
+      unit: "/23304547696/sc/mobile_inline_mobile4",
       sizes: [[300, 250]],
       code: "inline-mobile4",
     },
@@ -68,9 +60,7 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_btf_mobile"
-        : "/5500201/sc_mobile_btf_mobile",
+      unit: "/23304547696/sc/mobile_btf_mobile",
       sizes: [[300, 250]],
       code: "btf-mobile",
     },
@@ -87,10 +77,11 @@ var adSpots = {
     min: 0,
     max: 767,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/mobile_adhesion_320x100"
-        : "/5500201/sc_mobile_adhesion_320x100",
-      sizes: [[1, 1]],
+      unit: "/23304547696/sc/mobile_adhesion_320x100",
+      sizes: [
+        [1, 1],
+        [320, 100],
+      ],
       code: "banner-bottom",
     },
   },
@@ -98,9 +89,7 @@ var adSpots = {
     min: 970,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/desktop_billboard_970x250"
-        : "/5500201/sc_desktop_billboard_970x250",
+      unit: "/23304547696/sc/desktop_billboard_970x250",
       sizes: [
         [970, 250],
         [970, 90],
@@ -124,9 +113,7 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/desktop_right_rail"
-        : "/5500201/sc_desktop_right_rail",
+      unit: "/23304547696/sc/desktop_right_rail",
       sizes: [
         [300, 600],
         [160, 600],
@@ -139,9 +126,7 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/desktop_showcase_300x250"
-        : "/5500201/sc_desktop_showcase_300x250",
+      unit: "/23304547696/sc/desktop_showcase_300x250",
       code: "desktop-showcase",
       sizes: [[300, 250]],
     },
@@ -150,9 +135,7 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/desktop_right_rail_sticky"
-        : "/5500201/sc_desktop_right_rail_sticky",
+      unit: "/23304547696/sc/desktop_right_rail_sticky",
       code: "right-rail-sticky",
       sizes: [
         [300, 600],
@@ -167,10 +150,11 @@ var adSpots = {
     min: 768,
     max: 9999,
     gam: {
-      unit: shouldUseNewGam()
-        ? "/23304547696/sc/interstitial"
-        : "/5500201/sc_interstitial",
-      sizes: [[1, 1]],
+      unit: "/23304547696/sc/interstitial",
+      sizes: [
+        [1, 1],
+        [550, 350],
+      ],
       code: "interstitial",
     },
   },
@@ -365,10 +349,6 @@ function limitMobileAdhesion() {
   ) {
     delete adSpots.mobileAdhesion;
   }
-}
-
-function shouldUseNewGam() {
-  return new Date().getTime() >= new Date("2026-09-01").getTime();
 }
 
 window.addEventListener("load", loadInAds);

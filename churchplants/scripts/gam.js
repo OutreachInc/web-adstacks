@@ -6,7 +6,10 @@ googletag.cmd.push(function () {
     mobileSticky = googletag
       .defineSlot(
         "/23304547696/cp/mobile_adhesion_320x100",
-        [1, 1],
+        [
+          [1, 1],
+          [320, 100],
+        ],
         "banner-bottom",
       )
       .addService(googletag.pubads());
