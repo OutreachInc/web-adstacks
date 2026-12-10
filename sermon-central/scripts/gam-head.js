@@ -23,6 +23,17 @@ if ("complete" === document.readyState || "loaded" === document.readyState) {
   }
 }
 
+function hasCookieValue(name, expectedValue) {
+  const target = `${encodeURIComponent(name)}=`;
+  return document.cookie
+    .split("; ")
+    .some(
+      (cookie) =>
+        cookie.startsWith(target) &&
+        cookie.slice(target.length) === expectedValue,
+    );
+}
+
 var geoData = {
   countryCode: null,
 };
@@ -69,18 +80,18 @@ function getDataFromUrl(url, timeoutInMilliseconds) {
           reject(error);
         });
     }),
-    timeoutInMilliseconds
+    timeoutInMilliseconds,
   );
 }
 
 async function getGeoAndApiResponse() {
   const geoDataCall = getDataFromUrl(
     "https://geolocation.outreach.com/city",
-    1000
+    1000,
   );
   const adSchedulerDataCall = getDataFromUrl(
     "https://portal.outreachmediagroup.com/api/adscheduler/1",
-    1000
+    1000,
   );
 
   try {
@@ -381,7 +392,7 @@ var adSpots = {
   window,
   document,
   "script",
-  "//c.amazon-adsystem.com/aax2/apstag.js"
+  "//c.amazon-adsystem.com/aax2/apstag.js",
 );
 
 function openx(e) {
@@ -450,6 +461,9 @@ googletag.cmd.push(function () {
     }
   });
 
+  if (hasCookieValue("scnext", "true")) {
+    googletag.pubads().setTargeting("scnext", "true");
+  }
   googletag.pubads().setTargeting("author", author);
   googletag.pubads().setTargeting("url", window.location.pathname.slice(0, 40));
   // googletag.pubads().enableSingleRequest();
@@ -488,15 +502,15 @@ eventer(
         "mobile-adhesion" == i.adUnit)
     ) {
       document.querySelector(
-        '[data-container-ad-unit-id="' + i.adUnit + '"]'
+        '[data-container-ad-unit-id="' + i.adUnit + '"]',
       ).innerHTML = i.content;
 
       document.querySelector(
-        '[data-container-ad-unit-id="' + i.adUnit + '"]'
+        '[data-container-ad-unit-id="' + i.adUnit + '"]',
       ).style.display = "block";
     }
   },
-  !1
+  !1,
 );
 //#endregion
 
@@ -577,7 +591,7 @@ function executeBidding(adSpots) {
             requestManager.aps = true;
             biddersBack();
           });
-        }
+        },
       );
     } else {
       biddersBack();

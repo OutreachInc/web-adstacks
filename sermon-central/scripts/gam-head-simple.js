@@ -18,6 +18,17 @@ if ("complete" === document.readyState || "loaded" === document.readyState) {
   }
 }
 
+function hasCookieValue(name, expectedValue) {
+  const target = `${encodeURIComponent(name)}=`;
+  return document.cookie
+    .split("; ")
+    .some(
+      (cookie) =>
+        cookie.startsWith(target) &&
+        cookie.slice(target.length) === expectedValue,
+    );
+}
+
 //#region AdSpots
 var adSpots = {
   inlineMobile1: {
@@ -198,6 +209,9 @@ googletag.cmd.push(function () {
     }
   });
 
+  if (hasCookieValue("scnext", "true")) {
+    googletag.pubads().setTargeting("scnext", "true");
+  }
   googletag.pubads().setTargeting("author", author);
   googletag.pubads().setTargeting("url", window.location.pathname.slice(0, 40));
   // googletag.pubads().enableSingleRequest();
